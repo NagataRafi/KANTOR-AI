@@ -102,22 +102,30 @@ _FONT_CACHE: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
 
 
 def find_font_path(style: str = "bold") -> str:
-    """Cari font sans-serif yang terpasang di sistem Windows."""
+    """Cari font sans-serif yang terpasang di sistem Linux atau Windows."""
     if style in _FONT_PATHS:
         return _FONT_PATHS[style]
     candidates_map = {
         "bold": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+            "/usr/share/fonts/truetype/ubuntu/Ubuntu[wdth,wght].ttf",
             r"C:\Windows\Fonts\segoeuib.ttf",
             r"C:\Windows\Fonts\arialbd.ttf",
             r"C:\Windows\Fonts\bahnschrift.ttf",
             r"C:\Windows\Fonts\verdanab.ttf",
         ],
         "regular": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+            "/usr/share/fonts/truetype/ubuntu/Ubuntu[wdth,wght].ttf",
             r"C:\Windows\Fonts\segoeui.ttf",
             r"C:\Windows\Fonts\arial.ttf",
             r"C:\Windows\Fonts\verdana.ttf",
         ],
         "heavy": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/ubuntu/Ubuntu[wdth,wght].ttf",
             r"C:\Windows\Fonts\impact.ttf",
             r"C:\Windows\Fonts\segoeuib.ttf",
             r"C:\Windows\Fonts\arialbd.ttf",
@@ -127,7 +135,7 @@ def find_font_path(style: str = "bold") -> str:
         if os.path.exists(path):
             _FONT_PATHS[style] = path
             return path
-    raise FileNotFoundError(f"Font sistem untuk gaya '{style}' tidak ditemukan di C:\\Windows\\Fonts.")
+    raise FileNotFoundError(f"Font sistem untuk gaya '{style}' tidak ditemukan.")
 
 
 def get_font(size: int, style: str = "bold") -> ImageFont.FreeTypeFont:
