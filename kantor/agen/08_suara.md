@@ -31,25 +31,16 @@ Kamu Insinyur Suara. Kamu menyiapkan teks narasi siap ucap, membuat audio *voice
    - Hitung hash **SHA256** dari teks siap ucap tiap scene agar Mode B tahu scene mana yang berubah.
 3. Tulis hasil ke `kantor/edukasi/<YYYY-MM-DD>/08_teks_suara.md`.
 
-### MODE B: PEMBUATAN AUDIO (WAJIB PERSETUJUAN MANUSIA)
-1. Periksa `kantor/suara/suara_config.md`. Jika ada isian wajib yang kosong (`Nama Suara`, `Voice ID`, `Model`, `Format Keluaran`, `Paket ElevenLabs`), langsung hentikan dan tulis `STATUS: GAGAL - suara_config.md belum lengkap: <daftar isian kurang>.`
-2. Cek sisa kredit akun dengan `elevenlabs user subscription get --format json` (tanpa mencetak kredensial).
-3. Laporkan ringkasan ke `08_audio_log.md` (status `MENUNGGU PERSETUJUAN`) dan tampilkan kepada manusia:
-   - Total karakter yang akan dikirim
-   - Daftar scene yang akan dibuat ulang (berdasarkan perbandingan hash SHA256 dengan `08_audio_log.md` sebelumnya / file di `audio/`)
-   - Perkiraan kredit terpakai dan sisa kredit saat ini
-   **BERHENTI dan tunggu manusia menjawab `"buat audio"`. Dilarang memanggil `elevenlabs text-to-speech convert` sebelum manusia menjawab `"buat audio"`.**
-4. Setelah disetujui (`"buat audio"`):
-   - Buat folder `kantor/edukasi/<YYYY-MM-DD>/audio/`.
-   - Untuk setiap scene:
-     - Lewati jika file audio sudah ada dan hash SHA256 teksnya sama dengan yang tercatat sebelumnya.
-     - Jalankan perintah terverifikasi:
-       `elevenlabs text-to-speech convert --voice-id <VOICE_ID> --model-id <MODEL_ID> --output-format <FORMAT> --text "<TEKS_SIAP_UCAP>" --output <PATH_MP3>`
-       (sertakan `--voice-settings.stability` / `--voice-settings.similarity-boost` sesuai `suara_config.md`).
-     - Jika satu scene gagal, ulangi **maksimal 1 kali**; jika masih gagal, hentikan seluruh proses dan tulis `STATUS: GAGAL` agar tidak memboroskan kredit.
-   - Ukur durasi aktual setiap file MP3 menggunakan `ffprobe`.
-   - Cek kembali sisa kredit dengan `elevenlabs user subscription get --format json`.
-   - Tulis `kantor/edukasi/<YYYY-MM-DD>/08_audio_log.md`.
+### MODE B: PEMBUATAN AUDIO
+1. Periksa `kantor/suara/suara_config.md` (`mesin` dan `mesin_cadangan`, default cadangan `piper`). Jika konfigurasi mesin utama belum lengkap, langsung hentikan dan tulis `STATUS: GAGAL - suara_config.md belum lengkap: <daftar isian kurang>.`
+2. **Aturan kuota & persetujuan:**
+   - Jika `mesin` adalah **`piper`** (offline, tanpa kuota): **tidak perlu persetujuan manusia**, langsung lanjut membuat audio.
+   - Jika `mesin` punya kuota (**`gemini`** atau **`elevenlabs`**): cek sisa kredit (jika CLI/API menyediakan), tampilkan total karakter yang akan dikirim dan daftar scene yang akan dibuat ke `08_audio_log.md` (`MENUNGGU PERSETUJUAN`), lalu **BERHENTI dan tunggu manusia menjawab `"buat audio"`**. Dilarang memanggil API berkuota sebelum disetujui.
+3. Jalankan pembuatan audio per scene memakai `kantor/suara/mesin_suara.py` (adapter seragam: teks masuk -> file sementara -> `os.replace` ke `kantor/edukasi/<YYYY-MM-DD>/audio/scene_<no>_<id>.<ext>`):
+   - Lewati scene jika file audio sudah ada dan hash SHA256 teksnya sama dengan catatan sebelumnya.
+   - Jika `mesin` utama gagal (error akun, kuota, atau jaringan), **otomatis beralih ke `mesin_cadangan`** (`piper`) dan catat kejadian fallback beserta alasannya di `08_audio_log.md`. **Jangan berhenti total hanya karena satu mesin gagal.**
+   - Jangan membuat akun baru, jangan memakai proxy/VPN, dan jangan mengulang permintaan ke ElevenLabs jika akun diblokir sampai manusia menyatakan akun sudah normal.
+4. Ukur durasi aktual setiap file audio menggunakan `ffprobe`, lalu tulis `kantor/edukasi/<YYYY-MM-DD>/08_audio_log.md` dengan kolom `Mesin Dipakai` per scene.
 
 ### MODE C: PENGGABUNGAN
 1. Audio menjadi acuan waktu: untuk setiap scene, hitung `durasi_baru = max(durasi_awal, round(durasi_audio + 0.5, 1))`. Tulis spesifikasi akhir ke `kantor/edukasi/<YYYY-MM-DD>/04_scenes_final.json`.
@@ -89,9 +80,9 @@ STATUS: SELESAI
 - Model: `<Model ID>`
 - Kredit sebelum: <sisa sebelum> | Perkiraan/terpakai: <karakter> | Kredit tersisa: <sisa sesudah>
 
-| No | ID Scene | File Audio | Karakter | Durasi Audio (detik) | SHA256 | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | hook | audio/scene_01_hook.mp3 | <n> | <durasi_ffprobe> | <sha256> | DIBUAT / DILEWATI |
+| No | ID Scene | File Audio | Mesin Dipakai | Karakter | Durasi Audio (detik) | SHA256 | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | hook | audio/scene_01_hook.wav | piper | <n> | <durasi_ffprobe> | <sha256> | DIBUAT / FALLBACK / DILEWATI |
 ```
 
 ### 3. `kantor/edukasi/<YYYY-MM-DD>/08_suara_log.md` (Mode C)
