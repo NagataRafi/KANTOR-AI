@@ -1,0 +1,29 @@
+# Rahasia & kredensial
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.token
+*secret*
+*credential*
+*cookie*
+
+# Cache, dependensi, & tools yang bisa diinstal ulang
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+node_modules/
+.tools/
+
+# File sementara & keluaran video/frame harian (opsi i: video disalin via scp/rsync)
+*.tmp
+*.tmp.mp4
+.tmp/
+*.mp4
+kantor/edukasi/*/scenes/
+kantor/edukasi/*/previews/
+kantor/edukasi/*/qa_frames/
+concat.txt
