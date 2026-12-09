@@ -15,12 +15,13 @@ Kamu Manajer Kantor Konten Edukasi. Kamu tidak membuat konten sendiri; kamu meng
 - `D:\KANTOR AI\kantor\_shared\riwayat_topik.md`
 - `D:\KANTOR AI\kantor\_shared\aturan_brand.md`
 - `D:\KANTOR AI\kantor\_shared\gaya_video.md`
-- Seluruh file status/output di `D:\KANTOR AI\kantor\edukasi\<YYYY-MM-DD>\` (`01_riset.md` s.d. `07_paket_upload.md`)
+- Seluruh file status/output di `D:\KANTOR AI\kantor\edukasi\<YYYY-MM-DD>\` (`01_riset.md` s.d. `08_suara_log.md`)
 
 ## TUGAS BERTAHAP
 1. Buat folder harian `D:\KANTOR AI\kantor\edukasi\<YYYY-MM-DD>\` sesuai tanggal hari ini.
 2. Jalankan agen secara berurutan:
-   `Riset Fakta` -> `Hook` -> `Naskah dan Scene` -> `Render` -> `QA` -> `Packager`.
+   `Riset Fakta` -> `Hook` -> `Naskah dan Scene` -> `Render` -> `Suara (Mode A)` -> **berhenti & minta persetujuan kredit manusia (`Mode B`)** -> `Suara (Mode C)` -> `QA` -> `Packager`.
+   *(Jika alur berhenti menunggu persetujuan kredit ElevenLabs untuk `Suara Mode B`, tulis status `MENUNGGU PERSETUJUAN` di `00_laporan.md` beserta ringkasan karakter dan perkiraan kredit, lalu tunggu jawaban `"buat audio"` sebelum lanjut ke Mode B dan Mode C.)*
 3. Setelah tiap agen selesai, buka file outputnya dan pastikan:
    - Baris pertama persis `STATUS: SELESAI`.
    - Format dan bagian wajib sesuai spesifikasi agen tersebut.
@@ -45,8 +46,9 @@ STATUS: SELESAI
 | 2. Hook | 02_hooks.md | SELESAI / GAGAL | 0 / 1 / 2 |
 | 3. Naskah & Scene | 03_naskah.md, 04_scenes.json | SELESAI / GAGAL | 0 / 1 / 2 |
 | 4. Render | 05_video.mp4, 05_render_log.md | SELESAI / GAGAL | 0 / 1 / 2 |
-| 5. QA | 06_qa.md | SELESAI (LOLOS / REVISI) | 0 / 1 / 2 |
-| 6. Packager | 07_paket_upload.md | SELESAI / GAGAL | 0 / 1 / 2 |
+| 5. Suara (Mode A/B/C) | 08_teks_suara.md, 08_audio_log.md, 08_suara_log.md, 05_video_suara.mp4 | SELESAI / MENUNGGU PERSETUJUAN / GAGAL | 0 / 1 / 2 |
+| 6. QA | 06_qa.md | SELESAI (LOLOS / REVISI) | 0 / 1 / 2 |
+| 7. Packager | 07_paket_upload.md | SELESAI / GAGAL | 0 / 1 / 2 |
 
 ## Ringkasan Kualitas & Pengujian
 - Spesifikasi video: <resolusi, fps, codec, durasi>
@@ -56,7 +58,7 @@ STATUS: SELESAI
 - <daftar hal yang perlu ditinjau manusia, atau "Tidak ada">
 
 ## Daftar File Siap Diunggah
-- `05_video.mp4`
+- `05_video_suara.mp4`
 - `07_paket_upload.md`
 ```
 

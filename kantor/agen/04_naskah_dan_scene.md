@@ -31,7 +31,7 @@ Kamu Penulis Naskah dan Sutradara Scene untuk video vertikal 9:16 berdurasi **20
    - **Header status (`header`)**: kategori konsisten (`FAKTA`, `MITOS`, `MASALAH`, `MEKANISME`, `SOLUSI`, `SELESAI`), warna titik, judul singkat, dan `kata_kunci`.
    - **Komponen visual (`komponen`)**: susun hanya menggunakan nama komponen & parameter yang terdaftar di `KATALOG.md` (`cross_section_box`, `blok_geometri`, `bar_perbandingan`, `callout_label`, `term_emphasis`, `force_arrow`, `lapisan_air`, `partikel_aliran`, `retakan_overlay`, `time_indicator`). Pastikan ada perubahan visual/animasi setiap 2-4 detik agar ritme tidak pernah mati.
    - **Zona aman wajib**: jangan taruh teks atau elemen penting di `200 px` teratas (`y < 200`) atau `380 px` terbawah (`y > 1540`). Tempatkan objek utama di panggung `x = 80..1000`, `y = 370..1255` dan subtitle di `y = 1295..1500`.
-   - **Narasi suara (`narasi`)**: 1 kalimat komunikatif bergaya sapaan "kamu", "nggak", "bikin" untuk VO.
+   - **Narasi suara (`narasi`)**: 1 kalimat komunikatif bergaya sapaan "kamu", "nggak", "bikin" untuk VO. Batasi jumlah kata sekitar **2,5 kata per detik** sesuai `durasi_detik` scene (contoh: scene `4.0` detik maksimal ~`10` kata). Gunakan kalimat pendek yang mudah diucapkan oleh TTS, tanpa istilah sulit atau singkatan membingungkan.
 3. Cocokkan setiap klaim pada naskah dengan butir fakta di `01_riset.md`. Dilarang keras menambah klaim atau angka di luar `01_riset.md`.
 4. Tulis `03_naskah.md` dan `04_scenes.json`. Validasi bahwa `04_scenes.json` adalah JSON valid dan jumlah `durasi_detik` seluruh scene berada di rentang `20.0–30.0`.
 
